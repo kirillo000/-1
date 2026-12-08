@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATFORGE — Клуб спортивної боротьби</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e1013;
+      --surface: #171a1f;
+      --surface-2: #1f232a;
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --border: #2a2f3a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo, .btn, th {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Навігація */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 16, 19, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      background: radial-gradient(circle at 85% 20%, rgba(225, 29, 72, 0.16), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Секції */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 560px;
+    }
+
+    /* Напрямки */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card-num {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Розклад */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Тренери */
+    .coach-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Форма запису */
+    .signup-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 40px;
+      align-items: center;
+    }
+
+    .signup-info p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .signup-form input,
+    .signup-form select {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .signup-form input:focus,
+    .signup-form select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: #4ade80;
+      min-height: 20px;
+    }
+
+    /* Футер */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .signup-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">MAT<span>FORGE</span></a>
+      <ul class="nav-links">
+        <li><a href="#styles">Напрямки</a></li>
+        <li><a href="#schedule">Розклад</a></li>
+        <li><a href="#coaches">Тренери</a></li>
+        <li><a href="#signup">Запис</a></li>
+      </ul>
+      <a href="#signup" class="btn">Пробне тренування</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Відкритий набір у групи</span>
+        <h1>Сила, баланс і характер на борцівському килимі</h1>
+        <p>Тренування з вільної, греко-римської боротьби та греплінгу для початківців, дітей і досвідчених спортсменів під керівництвом досвідчених тренерів.</p>
+        <a href="#signup" class="btn">Записатися безкоштовно</a>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>420 м²</strong>
+            <span>Сертифіковане покриття килимів</span>
+          </div>
+          <div class="stat">
+            <strong>6–45+</strong>
+            <span>Вік учасників у групах</span>
+          </div>
+          <div class="stat">
+            <strong>3 дисципліни</strong>
+            <span>Вільна, греко-римська, греплінг</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles">
+      <div class="container">
+        <h2 class="section-title">Напрямки тренувань</h2>
+        <p class="section-desc">Оберіть стиль підготовки — для загальної фізичної форми, самозахисту або виступів на змаганнях.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Вільна боротьба</h3>
+            <p>Динамічна техніка переводів у партер, робота ніг, координація та вибухова витривалість у стійці й на килимі.</p>
+            <span class="card-tag">Діти та дорослі</span>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Греко-римська боротьба</h3>
+            <p>Класична школа кидків і контроль верхньої частини корпусу без захоплень ніг. Розвиває силу спини, хвата та дисципліну.</p>
+            <span class="card-tag">Базовий та спортивний рівень</span>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Греплінг (No-Gi)</h3>
+            <p>Позиційна боротьба в партері, виходи з небезпечних положень, больові та задушливі прийоми без кімоно.</p>
+            <span class="card-tag">Від 14 років</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <h2 class="section-title">Розклад занять</h2>
+        <p class="section-desc">Основний графік тренувань у залі.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Час</th>
+                <th>Пн / Ср / Пт</th>
+                <th>Вт / Чт</th>
+                <th>Субота</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>08:30 – 10:00</strong></td>
+                <td>Вільна боротьба (Дорослі)</td>
+                <td>Функціональна підготовка</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>16:00 – 17:30</strong></td>
+                <td>Молодша група (6–10 років)</td>
+                <td>Середня група (11–14 років)</td>
+                <td>Спаринги та ігрові естафети</td>
+              </tr>
+              <tr>
+                <td><strong>18:00 – 19:30</strong></td>
+                <td>Греко-римська боротьба</td>
+                <td>Вільна боротьба (Новачки)</td>
+                <td>Розбір техніки</td>
+              </tr>
+              <tr>
+                <td><strong>19:30 – 21:00</strong></td>
+                <td>Греплінг (Загальна група)</td>
+                <td>Вільна боротьба (Досвідчені)</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="coaches">
+      <div class="container">
+        <h2 class="section-title">Тренери</h2>
+        <p class="section-desc">Наставники, які ставлять безпечну техніку та ведуть спортсменів від першого кроку до стартового килима.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="coach-badge">Вільна боротьба</span>
+            <h3>Олег Ткаченко</h3>
+            <p>12 років тренерського стажу. Акцент на постановці базових проходів, темповому диханні та психологічній стійкості.</p>
+          </article>
+
+          <article class="card">
+            <span class="coach-badge">Греко-римська боротьба</span>
+            <h3>Роман Кравчук</h3>
+            <p>Працює з юнацькими та дорослими групами. Приділяє увагу біомеханіці кидків, рівновазі та профілактиці травм.</p>
+          </article>
+
+          <article class="card">
+            <span class="coach-badge">Греплінг</span>
+            <h3>Денис Мороз</h3>
+            <p>Спеціалізується на контролі в партері, переходах між позиціями та підготовці до турнірів з боротьби без кімоно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup">
+      <div class="container">
+        <div class="signup-box">
+          <div class="signup-info">
+            <h2 class="section-title">Запис на пробне заняття</h2>
+            <p>Залиште контакти — підберемо групу під вік і рівень підготовки та підкажемо, що взяти на перше тренування.</p>
+            <p><strong>Адреса:</strong> вул. Спортивна, 14</p>
+            <p><strong>Телефон:</strong> +38 (099) 123-45-67</p>
+          </div>
+
+          <form class="signup-form" id="trialForm">
+            <input type="text" name="name" placeholder="Ваше ім'я" required>
+            <input type="tel" name="phone" placeholder="Телефон (+380...)" required>
+            <select name="style" required>
+              <option value="" disabled selected>Оберіть напрямок</option>
+              <option value="Вільна боротьба">Вільна боротьба</option>
+              <option value="Греко-римська боротьба">Греко-римська боротьба</option>
+              <option value="Греплінг">Греплінг</option>
+              <option value="Дитяча група">Дитяча група</option>
+            </select>
+            <button type="submit" class="btn">Надіслати заявку</button>
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 MATFORGE. Клуб спортивної боротьби.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('trialForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = form.name.value.trim();
+      const style = form.style.value;
+      statusEl.textContent = `Дякуємо, ${name}! Заявку на напрямок «${style}» зафіксовано.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
